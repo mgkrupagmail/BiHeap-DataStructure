@@ -1,3 +1,73 @@
+# Example
+
+`biqueue_standalone.h` is the only header file needed to use the `BiQueue` double ended priority queue.
+
+Internally, the BiHeap data structure is used to implement `biqueue::BiQueue`. 
+
+```C++
+#include "biqueue_standalone.h"
+
+#include <iostream>
+#include <vector>
+
+void PrintBiQueueInfo(biqueue::BiQueue<int> &biq) {
+  if (!biq.empty())
+    std::cout << "Min: " << biq.min() << "  \t2nd smallest = " << biq.second_smallest()
+              << " \t2nd largest = " << biq.second_largest() << "  \tmax: " << biq.max() << " \tbiq.size() = " << biq.size()
+              << " \tInternal biheap size = N = " << biq.biheap_size() << std::endl;
+  return ;
+}
+
+void BiQueueExample() {
+  biqueue::BiQueue<int> biq; // Start empty
+
+  std::vector<int> vector = { 3, 6, 5, 4, 3, 2, 1, 2 };
+  biqueue::BiQueue<int> biq2(vector.begin(), vector.end()); // Or start with data
+
+  //Insert an element into the BiQueue:
+  std::cout << "biq.insert(0) \t\t\t";
+  biq.insert(0);
+  PrintBiQueueInfo(biq);
+
+  std::cout << "biq.insert(2) \t\t\t";
+  biq.insert(2);
+  PrintBiQueueInfo(biq);
+
+  std::cout << "biq.insert(1) \t\t\t";
+  biq.insert(1);
+  PrintBiQueueInfo(biq);
+
+  std::cout << "biq.insert(3) \t\t\t";
+  biq.insert(3);
+  PrintBiQueueInfo(biq);
+
+  std::cout << "biq.insert(-1) \t\t\t";
+  biq.insert(-1);
+  PrintBiQueueInfo(biq);
+
+  std::cout << "biq.popmax() \t\t\t";
+  biq.popmax();
+  PrintBiQueueInfo(biq);
+
+  std::cout << "biq.popmin() \t\t\t";
+  biq.popmin();
+  PrintBiQueueInfo(biq);
+
+  bool should_pop_max = true;
+  std::cout << "biq.pop_min_or_max(should_pop_max)\t";
+  //if should_pop_max == true then pop the max, otherwise pop the min.
+  biq.pop_min_or_max(should_pop_max);
+  PrintBiQueueInfo(biq);
+  
+  return ;
+}
+
+int main() {
+  BiQueueExample();
+  return 0;
+}
+```
+
 # BiHeap
 A BiHeap is a new independently developed data structure a part of whose data lies in a min heap, a part that lies in a max heap, and a part that lies simultaneously in both. A BiHeap is a doubled ended heap, having both a min and a max that are readily accessible. An exposition on BiHeaps, including their definition, can be found in "BiHeaps and Pivot Selection.pdf". 
 
