@@ -12,9 +12,12 @@ Internally, the BiHeap data structure is used to implement `biqueue::BiQueue`.
 
 void PrintBiQueueInfo(biqueue::BiQueue<int> &biq) {
   if (!biq.empty())
-    std::cout << "Min: " << biq.min() << "  \t2nd smallest = " << biq.second_smallest()
-              << " \t2nd largest = " << biq.second_largest() << "  \tmax: " << biq.max() << " \tbiq.size() = " << biq.size()
-              << " \tInternal biheap size = N = " << biq.biheap_size() << std::endl;
+    std::cout << "Min: " << biq.min()
+              << "  \t2nd smallest = " << biq.second_smallest()
+              << "  \t2nd largest = " << biq.second_largest()
+              << "  \tmax: " << biq.max()
+              << "  \tbiq.size() = " << biq.size()
+              << "  \tInternal biheap size = N = " << biq.biheap_size() << std::endl;
   return ;
 }
 
